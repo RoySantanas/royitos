@@ -1,286 +1,548 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.5">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
-</head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="es"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1">&lt;title&gt;RoyitoOS&lt;/title&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1">body {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#000;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:100vh;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-family:-apple-system, sans-serif;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.phone {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:320px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:640px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:40px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* STATUS BAR */</p>
-<p class="p1">.status {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>justify-content:space-between;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:5px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size:12px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.icons {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>gap:5px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.signal, .wifi, .battery {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:18px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid white;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.battery::after {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>content:"";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>right:-3px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>top:2px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:2px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:6px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* HOME */</p>
-<p class="p1">.home {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:repeat(4,1fr);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>gap:15px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.app {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.icon {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:55px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:55px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#222;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:auto;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* SCREENS */</p>
-<p class="p1">.screen {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>top:0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>left:0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* HOME BAR */</p>
-<p class="p1">.bar {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>bottom:10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>left:50%;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>transform:translateX(-50%);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:120px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:5px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* STORE */</p>
-<p class="p1">.box {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:140px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:140px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#333;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:40px auto;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* BUTTON */</p>
-<p class="p1">button {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:10px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* PHOTOS GRID */</p>
-<p class="p1">.photos-grid {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>gap:10px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">.photo {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:100px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* CAMERA */</p>
-<p class="p1">.camera-view {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:70%;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(orange,blue);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-top:20px;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* MUSIC */</p>
-<p class="p1">ul {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>list-style:none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:0;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">li {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:5px 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-bottom:1px solid #333;</p>
-<p class="p1">}</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="phone"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- STATUS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="status"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;5:15&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="icons"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="signal"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="wifi"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="battery"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOME --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="home" class="home"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('photos')"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Fotos&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('camera')"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Cámara&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('music')"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Música&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('settings')"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Config&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('store')"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;RoyitoStore&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- STORE --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="store" class="screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="text-align:center"&gt;Mystery Box&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="box"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="text-align:center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="pedido()"&gt;Ver pedido&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="msg"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- MUSIC --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="music" class="screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="text-align:center"&gt;Bad Bunny&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="text-align:center"&gt;DeBÍ TiRAR MáS FOToS&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;NUEVAYOL - 3:12&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;VOY A LLEVARTE - 2:50&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;BAILE INOLVIDABLE - 3:05&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- PHOTOS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="photos" class="screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Fotos&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photos-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(orange,pink)"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(purple,blue)"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(gold,red)"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(cyan,navy)"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CAMERA --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="camera" class="screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Cámara&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="camera-view"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- SETTINGS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="settings" class="screen"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Configuración&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Modo oscuro: Activado&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;WiFi: Conectado&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Bluetooth: Activado&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOME BAR --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="bar" onclick="goHome()"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">function openApp(app){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("home").style.display="none";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".screen").forEach(e=&gt;e.style.display="none");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(app).style.display="block";</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function goHome(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".screen").forEach(e=&gt;e.style.display="none");</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("home").style.display="grid";</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function pedido(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("msg").innerText="Pedido en proceso...\nEntrega en proceso";</p>
-<p class="p1">}</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
-</body>
-</html>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+body,html{display:flex;justify-content:center;align-items:flex-start;min-height:700px;background:transparent;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;}
+.wrap{display:flex;justify-content:center;align-items:center;padding:20px 0;width:100%;}
+.frame{width:320px;height:672px;border-radius:54px;background:#111;border:1.5px solid #3a3a3c;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #555,0 40px 80px rgba(0,0,0,.7);}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:126px;height:34px;background:#111;border-radius:0 0 22px 22px;z-index:99;}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:26px;background:#000;border-radius:16px;z-index:100;}
+.status{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;color:#fff;font-size:12px;font-weight:600;z-index:98;letter-spacing:.2px;}
+.status-r{display:flex;gap:6px;align-items:center;}
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .38s cubic-bezier(.4,0,.2,1);}
+.screen.hidden{transform:translateX(105%);}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:106px;height:5px;background:rgba(255,255,255,.45);border-radius:3px;z-index:99;cursor:pointer;}
+.back-btn{position:absolute;top:52px;left:16px;display:flex;align-items:center;gap:2px;color:#007aff;font-size:14px;font-weight:400;cursor:pointer;z-index:50;padding:4px;}
+
+/* ── WALLPAPER HOME ── */
+#home{overflow:hidden;}
+.wp{position:absolute;inset:0;overflow:hidden;}
+.wp svg{width:100%;height:100%;}
+.home-time{position:absolute;top:100px;left:0;right:0;text-align:center;color:#fff;z-index:5;}
+.home-time .big{font-size:70px;font-weight:100;letter-spacing:-3px;line-height:1;}
+.home-time .date{font-size:14px;font-weight:400;margin-top:4px;opacity:.9;}
+.dock-bg{position:absolute;bottom:24px;left:14px;right:14px;height:82px;border-radius:24px;background:rgba(255,255,255,.18);backdrop-filter:blur(20px);border:0.5px solid rgba(255,255,255,.25);z-index:5;}
+.dock-icons{position:absolute;bottom:36px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:6;}
+.app-grid{position:absolute;top:260px;left:14px;right:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;z-index:5;}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.app:active{opacity:.7;}
+.app-label{color:#fff;font-size:10px;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+.ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+/* ── FOTOS ── */
+#fotos{background:#000;}
+.fotos-nav{position:absolute;top:0;left:0;right:0;height:110px;background:#000;z-index:10;padding:48px 16px 0;}
+.fotos-nav h1{color:#fff;font-size:30px;font-weight:700;}
+.fotos-scroll{position:absolute;top:106px;left:0;right:0;bottom:0;overflow-y:auto;}
+.album-row{padding:10px 12px 4px;color:#fff;font-size:16px;font-weight:600;}
+.photo-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.photo-3 .ph{aspect-ratio:1;overflow:hidden;}
+.photo-3 .ph svg{width:100%;height:100%;}
+
+/* ── CAMARA ── */
+#camara{background:#000;}
+.cam-vf{position:absolute;top:0;left:0;right:0;height:68%;overflow:hidden;}
+.cam-vf svg{width:100%;height:100%;}
+.cam-topbar{position:absolute;top:52px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;z-index:10;}
+.cam-top-ico{width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;}
+.cam-bottom{position:absolute;bottom:0;left:0;right:0;height:33%;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 0 24px;}
+.cam-modes-row{display:flex;gap:16px;}
+.cmode{color:#888;font-size:11px;font-weight:500;letter-spacing:.6px;cursor:pointer;}
+.cmode.on{color:#ffd60a;}
+.cam-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 28px;}
+.shutter{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.95);border:4px solid rgba(255,255,255,.3);cursor:pointer;transition:.08s;}
+.shutter:active{transform:scale(.92);}
+.cam-thumb{width:48px;height:48px;border-radius:10px;overflow:hidden;border:2px solid #fff;cursor:pointer;}
+.cam-thumb svg{width:100%;height:100%;}
+.cam-flip{width:48px;height:48px;border-radius:50%;background:#1c1c1e;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;}
+.zoom-row{display:flex;gap:8px;}
+.zbtn{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;}
+.zbtn.on{background:rgba(255,214,10,.25);color:#ffd60a;}
+.cam-af{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:1.5px solid rgba(255,214,10,.8);border-radius:3px;pointer-events:none;animation:afblink 2s infinite;}
+@keyframes afblink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.flash-el{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20;transition:opacity .08s;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:4px;animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.live-row{display:flex;align-items:center;color:#fff;font-size:11px;font-weight:600;}
+
+/* ── MUSICA ── */
+#musica{background:#0c0c0e;overflow:hidden;}
+.music-blur-bg{position:absolute;inset:-20px;overflow:hidden;z-index:0;}
+.music-blur-bg svg{width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(35px);opacity:.6;}
+.music-scroll{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;z-index:1;}
+.music-mini-nav{display:flex;justify-content:space-between;align-items:center;padding:52px 20px 0;}
+.music-mini-nav span{color:#fff;font-size:12px;font-weight:500;letter-spacing:.5px;}
+.m-chevron{color:#fff;font-size:16px;cursor:pointer;background:none;border:none;}
+.art-wrap{padding:20px 28px 12px;position:relative;}
+.art-img{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.7);}
+.art-img svg{width:100%;height:100%;}
+.song-row{padding:0 22px;display:flex;justify-content:space-between;align-items:flex-start;}
+.song-meta h3{color:#fff;font-size:20px;font-weight:700;line-height:1.2;}
+.song-meta p{color:rgba(255,255,255,.55);font-size:14px;margin-top:3px;}
+.heart-btn{background:none;border:none;cursor:pointer;padding:4px;}
+.prog-wrap{padding:4px 22px;}
+.prog-track{height:3px;background:rgba(255,255,255,.2);border-radius:2px;position:relative;cursor:pointer;}
+.prog-fill{height:100%;border-radius:2px;background:#fff;transition:width .5s linear;}
+.prog-thumb{position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:13px;height:13px;background:#fff;border-radius:50%;}
+.prog-times{display:flex;justify-content:space-between;color:rgba(255,255,255,.4);font-size:10px;margin-top:4px;}
+.ctrl-row{display:flex;align-items:center;justify-content:space-around;padding:8px 16px;}
+.ctrl{background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;}
+.play-circle{width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;}
+.vol-row{display:flex;align-items:center;gap:8px;padding:0 22px 8px;}
+.vol-icon{color:rgba(255,255,255,.5);}
+.vol-bar{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;cursor:pointer;}
+.vol-fill{height:100%;background:rgba(255,255,255,.7);border-radius:2px;}
+.extras-row{display:flex;justify-content:space-between;padding:0 20px 12px;}
+.extra-btn{background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:15px;}
+.queue-section{border-top:1px solid rgba(255,255,255,.08);padding:12px 16px 80px;}
+.queue-title{color:#fff;font-size:17px;font-weight:700;margin-bottom:10px;}
+.q-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;}
+.q-art{width:42px;height:42px;border-radius:6px;overflow:hidden;flex-shrink:0;}
+.q-art svg{width:100%;height:100%;}
+.q-info{flex:1;}
+.q-info h4{color:#fff;font-size:14px;font-weight:500;}
+.q-info p{color:rgba(255,255,255,.45);font-size:12px;}
+.q-dur{color:rgba(255,255,255,.4);font-size:12px;}
+
+/* ── STORE ── */
+#store{background:#0d0d0f;overflow:hidden;}
+.store-nav{position:absolute;top:0;left:0;right:0;padding:48px 20px 0;z-index:5;}
+.store-nav h1{color:#fff;font-size:30px;font-weight:700;}
+.store-body{position:absolute;top:100px;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 20px 60px;}
+.myst-label{color:rgba(255,255,255,.5);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;}
+.box-stage{position:relative;width:180px;height:200px;cursor:pointer;}
+.b-shadow{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:100px;height:12px;background:rgba(0,0,0,.6);border-radius:50%;filter:blur(8px);}
+.b-body{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:136px;height:116px;border-radius:10px;background:linear-gradient(155deg,#c8830a 0%,#8a5508 60%,#5c3805 100%);border:1.5px solid #e09020;}
+.b-ribbon-h{position:absolute;top:50%;left:0;right:0;height:2px;background:rgba(255,200,50,.25);transform:translateY(-50%);}
+.b-ribbon-v{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,200,50,.25);transform:translateX(-50%);}
+.b-glow{position:absolute;inset:0;border-radius:10px;transition:box-shadow .6s;}
+.b-lid{position:absolute;width:148px;height:46px;border-radius:8px;background:linear-gradient(155deg,#d4920e 0%,#a06608 100%);border:1.5px solid #e09020;left:50%;transform:translateX(-50%);bottom:calc(24px + 116px - 8px);transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .3s;}
+.b-bow{position:absolute;left:50%;transform:translateX(-50%);bottom:100%;margin-bottom:-4px;font-size:24px;line-height:1;}
+.b-inner-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;opacity:0;transition:opacity .4s .45s;}
+.pedir-btn{width:220px;padding:15px;border-radius:14px;border:none;background:#007aff;color:#fff;font-size:17px;font-weight:600;cursor:pointer;letter-spacing:.2px;transition:.15s;}
+.pedir-btn:active{transform:scale(.97);background:#0060d9;}
+.pedir-btn:disabled{background:#1c1c1e;color:#3a3a3c;cursor:default;}
+.status-chip{display:none;flex-direction:column;align-items:center;gap:6px;background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;padding:14px 24px;width:220px;}
+.status-chip.show{display:flex;}
+.status-chip-row{display:flex;align-items:center;gap:8px;}
+.sdot{width:8px;height:8px;border-radius:50%;background:#30d158;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.s-main{color:#fff;font-size:14px;font-weight:600;}
+.s-sub{color:rgba(255,255,255,.4);font-size:12px;}
+</style>
+
+<h2 class="sr-only">iPhone con apps Fotos, Cámara, Música Apple Music y RoyitoStore</h2>
+<div class="wrap">
+<div class="frame">
+  <div class="island"></div>
+  <div class="status">
+    <span id="clk">9:41</span>
+    <div class="status-r">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><rect x="0" y="4" width="3" height="8" rx="1"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1"/><rect x="9" y="1" width="3" height="11" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".35"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 3.5C9.8 1.5 12 .5 14.5 .5L8 7.5 1.5.5C4 .5 6.2 1.5 8 3.5z"/><path d="M8 7.5C9.4 6 11 5 13 5L8 10.5 3 5c2 0 3.6 1 4.8 2.5" opacity=".6"/><circle cx="8" cy="11.5" r="1"/></svg>
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x="0" y="1" width="22" height="10" rx="3" stroke="#fff" stroke-width="1.2"/><rect x="1.5" y="2.5" width="14" height="7" rx="1.5" fill="#fff"/><rect x="23" y="4" width="3" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="screen">
+    <div class="wp">
+      <svg viewBox="0 0 320 672" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sky" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#1a0a3a"/><stop offset="40%" stop-color="#0d1a5c"/><stop offset="100%" stop-color="#000510"/></radialGradient>
+          <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe066" stop-opacity="1"/><stop offset="60%" stop-color="#ff8c00" stop-opacity=".6"/><stop offset="100%" stop-color="#ff4500" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff6600" stop-opacity=".7"/><stop offset="100%" stop-color="#ff4500" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="672" fill="url(#sky)"/>
+        <ellipse cx="160" cy="490" rx="180" ry="90" fill="url(#glow)"/>
+        <ellipse cx="160" cy="480" rx="90" ry="45" fill="url(#glow)" opacity=".6"/>
+        <circle cx="160" cy="468" r="28" fill="url(#sun)"/>
+        <rect x="0" y="500" width="320" height="172" fill="#080518"/>
+        <path d="M0 510 Q40 480 80 500 Q120 520 160 490 Q200 460 240 495 Q280 520 320 500 L320 672 L0 672Z" fill="#0a0620"/>
+        <path d="M0 530 Q60 510 100 525 Q140 540 180 515 Q220 490 270 525 Q300 540 320 520 L320 672 L0 672Z" fill="#060414"/>
+        <path d="M50 510 L52 490 L54 510Z" fill="#fff" opacity=".4"/>
+        <path d="M90 505 L92 488 L94 505Z" fill="#fff" opacity=".3"/>
+        <path d="M220 515 L222 494 L224 515Z" fill="#fff" opacity=".4"/>
+        <path d="M260 508 L263 486 L266 508Z" fill="#fff" opacity=".35"/>
+        <circle cx="40" cy="60" r="1.2" fill="#fff" opacity=".9"/>
+        <circle cx="80" cy="30" r="1" fill="#fff" opacity=".7"/>
+        <circle cx="130" cy="50" r="1.5" fill="#fff" opacity=".8"/>
+        <circle cx="200" cy="25" r="1" fill="#fff" opacity=".6"/>
+        <circle cx="250" cy="55" r="1.2" fill="#fff" opacity=".85"/>
+        <circle cx="290" cy="40" r="1" fill="#fff" opacity=".7"/>
+        <circle cx="20" cy="120" r="1" fill="#fff" opacity=".5"/>
+        <circle cx="300" cy="100" r="1.2" fill="#fff" opacity=".6"/>
+        <circle cx="170" cy="80" r="1" fill="#fff" opacity=".5"/>
+        <path d="M0 620 Q80 580 160 610 Q240 640 320 600 L320 672 L0 672Z" fill="#08021a" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="home-time">
+      <div class="big" id="bigtime">9:41</div>
+      <div class="date" id="homedate">Viernes, 17 de abril</div>
+    </div>
+    <div class="app-grid">
+      <div class="app" onclick="openApp('fotos')">
+        <div class="ic" style="background:linear-gradient(135deg,#ffe033 0%,#ff9f0a 50%,#ff3b30 100%);">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M17 6C10.4 6 5 11.4 5 18s5.4 12 12 12 12-5.4 12-12S23.6 6 17 6z" fill="rgba(255,255,255,.25)"/><path d="M5 18a12 12 0 0012 12V6A12 12 0 005 18z" fill="rgba(255,255,255,.15)"/><circle cx="10" cy="10" r="3" fill="rgba(255,255,255,.9)"/><circle cx="20" cy="7" r="2" fill="rgba(255,255,255,.8)"/><circle cx="27" cy="14" r="2.5" fill="rgba(255,255,255,.85)"/><circle cx="24" cy="24" r="4" fill="rgba(255,255,255,.7)"/><circle cx="12" cy="25" r="3" fill="rgba(255,255,255,.75)"/></svg>
+        </div>
+        <span class="app-label">Fotos</span>
+      </div>
+      <div class="app" onclick="openApp('camara')">
+        <div class="ic" style="background:#1c1c1e;border:1px solid #2a2a2c;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="17" rx="4" fill="#2a2a2c" stroke="#444" stroke-width="1"/><circle cx="16" cy="18.5" r="5" stroke="#888" stroke-width="1.5"/><circle cx="16" cy="18.5" r="3" stroke="#aaa" stroke-width="1"/><path d="M11 10V8.5C11 7.7 11.7 7 12.5 7h7c.8 0 1.5.7 1.5 1.5V10" stroke="#888" stroke-width="1.2"/><circle cx="25" cy="13" r="1.5" fill="#888"/></svg>
+        </div>
+        <span class="app-label">Cámara</span>
+      </div>
+      <div class="app" onclick="openApp('musica')">
+        <div class="ic" style="background:linear-gradient(135deg,#fc3c44,#ff2d55);">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="6" fill="rgba(0,0,0,.15)"/><circle cx="16" cy="16" r="8" fill="rgba(0,0,0,.2)"/><circle cx="16" cy="16" r="3" fill="rgba(255,255,255,.9)"/><path d="M16 5v11" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="app-label">Música</span>
+      </div>
+      <div class="app" onclick="openApp('store')">
+        <div class="ic" style="background:linear-gradient(135deg,#30d158,#34c759);">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="20" height="14" rx="3" fill="rgba(255,255,255,.25)"/><path d="M11 14v-3.5C11 7.9 13.2 6 16 6s5 1.9 5 4.5V14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="app-label">RoyitoStore</span>
+      </div>
+    </div>
+    <div class="dock-bg"></div>
+    <div class="dock-icons">
+      <div class="app" onclick="openApp('fotos')" style="gap:0;"><div class="ic" style="width:52px;height:52px;background:linear-gradient(135deg,#ffe033,#ff9f0a,#ff3b30);border-radius:12px;"><svg width="28" height="28" viewBox="0 0 34 34" fill="none"><circle cx="10" cy="10" r="3" fill="rgba(255,255,255,.9)"/><circle cx="24" cy="24" r="4" fill="rgba(255,255,255,.7)"/><circle cx="24" cy="14" r="2.5" fill="rgba(255,255,255,.85)"/><circle cx="12" cy="25" r="3" fill="rgba(255,255,255,.75)"/></svg></div></div>
+      <div class="app" onclick="openApp('camara')" style="gap:0;"><div class="ic" style="width:52px;height:52px;background:#1c1c1e;border-radius:12px;border:1px solid #2c2c2e;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="4" y="10" width="24" height="17" rx="4" fill="#2a2a2c" stroke="#444" stroke-width="1"/><circle cx="16" cy="18.5" r="5" stroke="#888" stroke-width="1.5"/><circle cx="16" cy="18.5" r="3" stroke="#aaa" stroke-width="1"/><path d="M11 10V8.5C11 7.7 11.7 7 12.5 7h7c.8 0 1.5.7 1.5 1.5V10" stroke="#888" stroke-width="1.2"/></svg></div></div>
+      <div class="app" onclick="openApp('musica')" style="gap:0;"><div class="ic" style="width:52px;height:52px;background:linear-gradient(135deg,#fc3c44,#ff2d55);border-radius:12px;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="8" fill="rgba(0,0,0,.2)"/><circle cx="16" cy="16" r="3" fill="rgba(255,255,255,.9)"/><path d="M16 5v11" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      <div class="app" onclick="openApp('store')" style="gap:0;"><div class="ic" style="width:52px;height:52px;background:linear-gradient(135deg,#30d158,#34c759);border-radius:12px;"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="6" y="14" width="20" height="14" rx="3" fill="rgba(255,255,255,.25)"/><path d="M11 14v-3.5C11 7.9 13.2 6 16 6s5 1.9 5 4.5V14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 22l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+  </div>
+
+  <!-- FOTOS -->
+  <div id="fotos" class="screen hidden">
+    <div class="fotos-nav">
+      <h1>Fotos</h1>
+    </div>
+    <div class="back-btn" onclick="goHome()">
+      <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M9 1L1 8.5L9 16" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Inicio
+    </div>
+    <div class="fotos-scroll">
+      <div class="album-row">Gatitos</div>
+      <div class="photo-3">
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#d4a373"/><ellipse cx="50" cy="52" rx="32" ry="28" fill="#f5cba7"/><ellipse cx="50" cy="40" rx="22" ry="20" fill="#f5cba7"/><polygon points="32,28 38,8 44,28" fill="#e07b54"/><polygon points="56,28 62,8 68,28" fill="#e07b54"/><circle cx="43" cy="40" r="4" fill="#1a1a1a"/><circle cx="57" cy="40" r="4" fill="#1a1a1a"/><circle cx="44" cy="39" r="1.5" fill="#fff"/><circle cx="58" cy="39" r="1.5" fill="#fff"/><ellipse cx="50" cy="48" rx="4" ry="3" fill="#f1a1a8"/><path d="M46 51 Q50 54 54 51" fill="none" stroke="#c0706a" stroke-width="1.2"/><line x1="34" y1="47" x2="20" y2="45" stroke="#c0907a" stroke-width=".8"/><line x1="34" y1="50" x2="18" y2="50" stroke="#c0907a" stroke-width=".8"/><line x1="66" y1="47" x2="80" y2="45" stroke="#c0907a" stroke-width=".8"/><line x1="66" y1="50" x2="82" y2="50" stroke="#c0907a" stroke-width=".8"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#6b8f71"/><ellipse cx="50" cy="55" rx="30" ry="26" fill="#808080"/><ellipse cx="50" cy="42" rx="21" ry="19" fill="#909090"/><polygon points="33,30 39,10 45,30" fill="#707070"/><polygon points="55,30 61,10 67,30" fill="#707070"/><circle cx="43" cy="42" r="5" fill="#1a1a1a"/><circle cx="57" cy="42" r="5" fill="#1a1a1a"/><circle cx="44" cy="41" r="2" fill="#fff"/><circle cx="58" cy="41" r="2" fill="#fff"/><ellipse cx="50" cy="50" rx="4" ry="3" fill="#f1a1a8"/><path d="M46 53 Q50 56 54 53" fill="none" stroke="#a05050" stroke-width="1.2"/><line x1="35" y1="49" x2="20" y2="47" stroke="#888" stroke-width=".8"/><line x1="35" y1="52" x2="18" y2="52" stroke="#888" stroke-width=".8"/><line x1="65" y1="49" x2="80" y2="47" stroke="#888" stroke-width=".8"/><line x1="65" y1="52" x2="82" y2="52" stroke="#888" stroke-width=".8"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#c9a227"/><ellipse cx="50" cy="54" rx="28" ry="24" fill="#fde8c8"/><ellipse cx="50" cy="42" rx="20" ry="18" fill="#fde8c8"/><polygon points="34,30 40,12 46,30" fill="#e8a050"/><polygon points="54,30 60,12 66,30" fill="#e8a050"/><circle cx="43" cy="42" r="4.5" fill="#1a1a1a"/><circle cx="57" cy="42" r="4.5" fill="#1a1a1a"/><circle cx="44.5" cy="41" r="1.8" fill="#fff"/><circle cx="58.5" cy="41" r="1.8" fill="#fff"/><ellipse cx="50" cy="49" rx="3.5" ry="2.5" fill="#f1a1a8"/><path d="M47 52 Q50 55 53 52" fill="none" stroke="#b06060" stroke-width="1.2"/><line x1="35" y1="48" x2="20" y2="46" stroke="#d0a070" stroke-width=".8"/><line x1="35" y1="51" x2="18" y2="51" stroke="#d0a070" stroke-width=".8"/><line x1="65" y1="48" x2="80" y2="46" stroke="#d0a070" stroke-width=".8"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e8e8e8"/><ellipse cx="50" cy="55" rx="31" ry="27" fill="#fff"/><ellipse cx="50" cy="42" rx="22" ry="20" fill="#fff"/><polygon points="32,28 38,8 44,28" fill="#d0d0d0"/><polygon points="56,28 62,8 68,28" fill="#d0d0d0"/><circle cx="43" cy="42" r="5" fill="#1a1a1a"/><circle cx="57" cy="42" r="5" fill="#1a1a1a"/><circle cx="44.5" cy="41" r="2" fill="#fff"/><circle cx="58.5" cy="41" r="2" fill="#fff"/><ellipse cx="50" cy="50" rx="4" ry="3" fill="#f1a1a8"/><path d="M46 53 Q50 56 54 53" fill="none" stroke="#c08080" stroke-width="1.2"/><line x1="34" y1="49" x2="19" y2="47" stroke="#ccc" stroke-width=".8"/><line x1="34" y1="52" x2="17" y2="52" stroke="#ccc" stroke-width=".8"/><line x1="66" y1="49" x2="81" y2="47" stroke="#ccc" stroke-width=".8"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#4a3728"/><ellipse cx="50" cy="54" rx="30" ry="25" fill="#c87941"/><ellipse cx="50" cy="41" rx="21" ry="19" fill="#d08848"/><polygon points="33,29 39,9 45,29" fill="#a05828"/><polygon points="55,29 61,9 67,29" fill="#a05828"/><circle cx="43" cy="41" r="4.5" fill="#1a1a1a"/><circle cx="57" cy="41" r="4.5" fill="#1a1a1a"/><circle cx="44.5" cy="40" r="1.8" fill="#fff"/><circle cx="58.5" cy="40" r="1.8" fill="#fff"/><ellipse cx="50" cy="49" rx="4" ry="3" fill="#f1a1a8"/><path d="M46 52 Q50 55 54 52" fill="none" stroke="#b06050" stroke-width="1.2"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#7ea8be"/><ellipse cx="50" cy="56" rx="29" ry="25" fill="#e8d5b5"/><ellipse cx="50" cy="43" rx="20" ry="18" fill="#e8d5b5"/><polygon points="34,31 40,11 46,31" fill="#c89060"/><polygon points="54,31 60,11 66,31" fill="#c89060"/><circle cx="43" cy="43" r="4" fill="#1a1a1a"/><circle cx="57" cy="43" r="4" fill="#1a1a1a"/><circle cx="44" cy="42" r="1.6" fill="#fff"/><circle cx="58" cy="42" r="1.6" fill="#fff"/><ellipse cx="50" cy="51" rx="3.5" ry="2.5" fill="#f1b1b8"/><path d="M47 54 Q50 57 53 54" fill="none" stroke="#b06868" stroke-width="1.2"/></svg></div>
+      </div>
+      <div class="album-row" style="margin-top:8px;">Atardecer · Los Cabos</div>
+      <div class="photo-3">
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0d1a4a"/><rect y="55" width="100" height="45" fill="#08102a"/><ellipse cx="50" cy="55" rx="80" ry="35" fill="#ff6600" opacity=".5"/><ellipse cx="50" cy="55" rx="50" ry="20" fill="#ff8c00" opacity=".5"/><circle cx="50" cy="50" r="12" fill="#ffd700" opacity=".9"/><path d="M0 60 Q25 52 50 58 Q75 64 100 58 L100 100 L0 100Z" fill="#060d1a"/><path d="M0 68 Q30 62 60 70 Q80 75 100 68 L100 100 L0 100Z" fill="#040a14"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a1535"/><rect y="50" width="100" height="50" fill="#3a6080"/><circle cx="50" cy="48" r="10" fill="#ffe080" opacity=".9"/><ellipse cx="50" cy="48" rx="40" ry="18" fill="#ff7010" opacity=".4"/><path d="M0 52 Q20 48 40 53 Q60 58 80 50 Q90 46 100 50 L100 100 L0 100Z" fill="#1a4060"/><path d="M0 62 Q30 56 55 64 Q75 70 100 62 L100 100 L0 100Z" fill="#102a40"/><path d="M30 52 L32 38 L34 52Z" fill="#fff" opacity=".3"/><path d="M60 48 L63 32 L66 48Z" fill="#fff" opacity=".3"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1a0830"/><ellipse cx="50" cy="58" rx="90" ry="40" fill="#cc4400" opacity=".6"/><ellipse cx="50" cy="58" rx="60" ry="25" fill="#ff6600" opacity=".5"/><circle cx="50" cy="52" r="9" fill="#ffcc00"/><rect y="62" width="100" height="38" fill="#0d0420"/><path d="M0 65 Q20 60 40 67 Q65 75 100 63 L100 100 L0 100Z" fill="#080215"/><path d="M10 70 L12 55 L14 70Z" fill="#fff" opacity=".25"/><path d="M75 68 L78 50 L81 68Z" fill="#fff" opacity=".25"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0e1f5a"/><rect y="48" width="100" height="52" fill="#1a4870"/><circle cx="35" cy="45" r="8" fill="#ffe060" opacity=".8"/><ellipse cx="35" cy="45" rx="35" ry="18" fill="#ff8020" opacity=".4"/><path d="M0 50 Q15 44 30 52 Q50 62 70 50 Q85 42 100 50 L100 100 L0 100Z" fill="#0e3456"/><path d="M0 62 Q25 56 50 65 Q75 73 100 62 L100 100 L0 100Z" fill="#082040"/><rect x="62" y="36" width="3" height="18" fill="#d0a060" opacity=".6"/><rect x="64" y="44" width="12" height="3" fill="#d0a060" opacity=".5"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#080c20"/><ellipse cx="50" cy="60" rx="100" ry="50" fill="#8b0000" opacity=".4"/><ellipse cx="50" cy="60" rx="70" ry="35" fill="#cc3300" opacity=".4"/><ellipse cx="50" cy="60" rx="40" ry="20" fill="#ff6600" opacity=".4"/><circle cx="50" cy="54" r="7" fill="#ffdd88" opacity=".95"/><rect y="64" width="100" height="36" fill="#060810"/><path d="M0 67 Q18 62 35 68 Q55 75 80 65 Q90 61 100 66 L100 100 L0 100Z" fill="#040610"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#141e50"/><rect y="44" width="100" height="56" fill="#1c3c6a"/><circle cx="65" cy="42" r="9" fill="#ffe880" opacity=".85"/><ellipse cx="65" cy="42" rx="45" ry="20" fill="#ff9020" opacity=".35"/><path d="M0 48 Q20 42 45 50 Q65 56 85 46 Q94 42 100 46 L100 100 L0 100Z" fill="#102a50"/><path d="M0 60 Q30 54 60 63 Q80 70 100 60 L100 100 L0 100Z" fill="#081830"/><path d="M15 48 L17 34 L19 48Z" fill="#fff" opacity=".3"/><path d="M45 44 L48 28 L51 44Z" fill="#fff" opacity=".25"/></svg></div>
+      </div>
+      <div class="album-row" style="margin-top:8px;">Playas</div>
+      <div class="photo-3">
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#87ceeb"/><rect y="50" width="100" height="50" fill="#1e90ff"/><rect y="75" width="100" height="25" fill="#f5deb3"/><ellipse cx="25" cy="50" rx="30" ry="12" fill="#1a78d4" opacity=".6"/><ellipse cx="75" cy="52" rx="25" ry="10" fill="#1a78d4" opacity=".6"/><ellipse cx="80" cy="30" rx="14" ry="8" fill="#fff" opacity=".9"/><ellipse cx="60" cy="25" rx="10" ry="6" fill="#fff" opacity=".8"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#4a90c8"/><rect y="52" width="100" height="48" fill="#1565c0"/><rect y="76" width="100" height="24" fill="#e8c978"/><path d="M0 54 Q25 48 50 55 Q75 62 100 54" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M0 60 Q25 54 50 61 Q75 68 100 60" fill="none" stroke="#fff" stroke-width=".8" opacity=".4"/><circle cx="20" cy="78" r="8" fill="#c8a030" opacity=".7"/><path d="M20 70 L18 55 L22 55 Z" fill="#8b6914"/></svg></div>
+        <div class="ph"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#5ba8d0"/><rect y="55" width="100" height="45" fill="#0d7abf"/><rect y="80" width="100" height="20" fill="#dcc87a"/><ellipse cx="50" cy="30" rx="18" ry="10" fill="#fff" opacity=".9"/><ellipse cx="30" cy="25" rx="12" ry="7" fill="#fff" opacity=".8"/><ellipse cx="70" cy="28" rx="10" ry="6" fill="#fff" opacity=".75"/><path d="M0 58 Q30 52 60 60 Q80 65 100 56" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMARA -->
+  <div id="camara" class="screen hidden">
+    <div class="cam-vf">
+      <svg viewBox="0 0 320 456" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="456" fill="#5b8fa8"/>
+        <rect y="280" width="320" height="176" fill="#1a4a6a"/>
+        <rect y="320" width="320" height="136" fill="#0d2a40"/>
+        <ellipse cx="160" cy="320" rx="200" ry="80" fill="#0a2035"/>
+        <rect y="350" width="320" height="106" fill="#0a1a28"/>
+        <path d="M80 320 Q160 300 240 320 L240 380 Q160 360 80 380Z" fill="#1a3550" opacity=".8"/>
+        <rect x="120" y="200" width="80" height="180" rx="5" fill="#8a9eac"/>
+        <path d="M130 200 Q160 170 190 200" fill="#9aaebc" stroke="#7a8e9c" stroke-width="1"/>
+        <ellipse cx="160" cy="200" rx="30" ry="12" fill="#6a8090"/>
+        <path d="M130 380 Q160 340 190 380" fill="#1a3050"/>
+        <path d="M100 390 Q160 350 220 390" fill="#152840"/>
+        <path d="M60 270 Q90 230 100 260 Q110 290 100 320 Q90 350 60 330Z" fill="#4a7a90"/>
+        <path d="M260 275 Q230 235 220 265 Q210 295 220 325 Q230 355 260 335Z" fill="#4a7a90"/>
+        <path d="M0 260 Q40 240 60 270 L60 330 Q40 310 0 320Z" fill="#3a6a80"/>
+        <path d="M320 260 Q280 240 260 275 L260 335 Q280 315 320 320Z" fill="#3a6a80"/>
+        <rect x="0" y="0" width="320" height="3" fill="rgba(255,255,255,.1)"/>
+        <rect x="0" y="152" width="320" height="1" fill="rgba(255,255,255,.15)"/>
+        <rect x="0" y="304" width="320" height="1" fill="rgba(255,255,255,.15)"/>
+        <rect x="107" y="0" width="1" height="456" fill="rgba(255,255,255,.15)"/>
+        <rect x="214" y="0" width="1" height="456" fill="rgba(255,255,255,.15)"/>
+        <rect x="110" y="160" width="100" height="80" fill="none" stroke="rgba(255,214,10,.75)" stroke-width="1.5" rx="2"/>
+        <circle cx="160" cy="160" r="2" fill="rgba(255,214,10,.8)"/>
+        <circle cx="160" cy="240" r="2" fill="rgba(255,214,10,.8)"/>
+        <circle cx="110" cy="200" r="2" fill="rgba(255,214,10,.8)"/>
+        <circle cx="210" cy="200" r="2" fill="rgba(255,214,10,.8)"/>
+        <ellipse cx="220" cy="90" rx="30" ry="20" fill="#fff" opacity=".8"/>
+        <ellipse cx="240" cy="85" rx="22" ry="14" fill="#fff" opacity=".7"/>
+        <ellipse cx="70" cy="100" rx="20" ry="13" fill="#fff" opacity=".75"/>
+        <text x="10" y="430" fill="rgba(255,255,255,.6)" font-size="9" font-family="sans-serif">El Arco · Cabo San Lucas</text>
+      </svg>
+      <div class="flash-el" id="flashEl"></div>
+    </div>
+    <div class="cam-topbar">
+      <button class="cam-top-ico" id="flashBtn" onclick="cycleFlash()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L10 22L20 10.5H13.5L13 2Z" fill="#fff"/></svg></button>
+      <div class="live-row" id="liveRow" style="display:none;"><div class="live-dot"></div><span>LIVE</span></div>
+      <button class="cam-top-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M4.9 19.1l2.1-2.1M16.9 7.1l2.1-2.1" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="back-btn" onclick="goHome()" style="top:52px;">
+      <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M9 1L1 8.5L9 16" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="cam-bottom">
+      <div class="cam-modes-row">
+        <span class="cmode" onclick="setMode(this)">PANORÁMICA</span>
+        <span class="cmode" onclick="setMode(this)">VÍDEO</span>
+        <span class="cmode on" onclick="setMode(this)">FOTO</span>
+        <span class="cmode" onclick="setMode(this)">RETRATO</span>
+        <span class="cmode" onclick="setMode(this)">SLO-MO</span>
+      </div>
+      <div class="cam-row">
+        <div class="cam-thumb"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#4a7a90"/><rect y="55" width="100" height="45" fill="#1a4a6a"/></svg></div>
+        <div class="shutter" onclick="snap()"></div>
+        <button class="cam-flip" onclick="flipCam()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 7l-4-4-4 4M16 3v12M4 17l4 4 4-4M8 21V9" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="zoom-row" id="zoomRow">
+        <button class="zbtn" onclick="setZoom(this)">0.5x</button>
+        <button class="zbtn on" onclick="setZoom(this)">1x</button>
+        <button class="zbtn" onclick="setZoom(this)">2x</button>
+        <button class="zbtn" onclick="setZoom(this)">3x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSICA -->
+  <div id="musica" class="screen hidden">
+    <div class="music-blur-bg">
+      <svg viewBox="0 0 320 672" preserveAspectRatio="xMidYMid slice"><rect width="320" height="672" fill="#1a0030"/><ellipse cx="80" cy="200" rx="120" ry="120" fill="#ff2d55" opacity=".5"/><ellipse cx="240" cy="400" rx="140" ry="100" fill="#5e17eb" opacity=".5"/><ellipse cx="160" cy="550" rx="100" ry="80" fill="#ff375f" opacity=".3"/></svg>
+    </div>
+    <div class="music-scroll">
+      <div style="height:52px;"></div>
+      <div class="music-mini-nav">
+        <button class="m-chevron" onclick="goHome()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div style="text-align:center;"><div style="color:rgba(255,255,255,.6);font-size:10px;font-weight:600;letter-spacing:.8px;">ESCUCHANDO AHORA</div><div style="color:#fff;font-size:13px;font-weight:600;margin-top:2px;">Bad Bunny</div></div>
+        <button class="m-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="1.5" fill="rgba(255,255,255,.6)"/><circle cx="12" cy="12" r="1.5" fill="rgba(255,255,255,.6)"/><circle cx="12" cy="19" r="1.5" fill="rgba(255,255,255,.6)"/></svg></button>
+      </div>
+      <div class="art-wrap">
+        <div class="art-img" id="artImg">
+          <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="260" height="260" fill="#0d0020"/>
+            <ellipse cx="80" cy="100" rx="100" ry="80" fill="#ff2d55" opacity=".6"/>
+            <ellipse cx="180" cy="160" rx="120" ry="90" fill="#5e17eb" opacity=".5"/>
+            <ellipse cx="130" cy="130" rx="60" ry="60" fill="#ff375f" opacity=".3"/>
+            <text x="130" y="110" text-anchor="middle" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">BAD</text>
+            <text x="130" y="145" text-anchor="middle" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">BUNNY</text>
+            <text x="130" y="178" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="11" font-family="sans-serif">NADIE SABE LO QUE VA A PASAR</text>
+          </svg>
+        </div>
+      </div>
+      <div class="song-row">
+        <div class="song-meta">
+          <h3 id="songTitle">NUEVAYOL</h3>
+          <p id="songArtist">Nadie Sabe Lo Que Va a Pasar Mañana</p>
+        </div>
+        <button class="heart-btn" onclick="toggleHeart(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3 15 3 9a5 5 0 019-3 5 5 0 019 3c0 6-9 12-9 12z" stroke="rgba(255,255,255,.5)" stroke-width="1.5" id="heartPath" fill="none"/></svg></button>
+      </div>
+      <div class="prog-wrap" style="margin-top:10px;">
+        <div class="prog-track" id="progTrack" onclick="seekSong(event)">
+          <div class="prog-fill" id="progFill" style="width:0%"></div>
+          <div class="prog-thumb" id="progThumb" style="left:0%"></div>
+        </div>
+        <div class="prog-times"><span id="elapsed">0:00</span><span id="remain" id="totalTime">3:12</span></div>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl" onclick="shuffleToggle(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 18h4l10-12h4M2 6l4 4M16 18h4l-4-4" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round" id="shuffleIco"/></svg></button>
+        <button class="ctrl" onclick="prevSong()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M19 5L9 12l10 7V5z" fill="#fff"/><rect x="5" y="5" width="3" height="14" rx="1" fill="#fff"/></svg></button>
+        <button class="play-circle" id="playBtn" onclick="togglePlay()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" id="playIco"><path d="M6 4l13 8-13 8V4z" fill="#000"/></svg></button>
+        <button class="ctrl" onclick="nextSong()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 5l10 7-10 7V5z" fill="#fff"/><rect x="16" y="5" width="3" height="14" rx="1" fill="#fff"/></svg></button>
+        <button class="ctrl" onclick="repeatToggle(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12V8a4 4 0 014-4h10M20 12v4a4 4 0 01-4 4H6" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round" id="repeatIco"/><path d="M18 4l2 2-2 2M6 20l-2-2 2-2" stroke="rgba(255,255,255,.5)" stroke-width="1.6" stroke-linecap="round" id="repeatArrows"/></svg></button>
+      </div>
+      <div class="vol-row">
+        <span class="vol-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="rgba(255,255,255,.5)"/></svg></span>
+        <div class="vol-bar" onclick="setVol(event)"><div class="vol-fill" id="volFill" style="width:70%"></div></div>
+        <span class="vol-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9v6h4l5 5V4L7 9H3z" fill="rgba(255,255,255,.5)"/><path d="M16 9a5 5 0 010 6M19 6a9 9 0 010 12" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      </div>
+      <div class="extras-row">
+        <button class="extra-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button class="extra-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><circle cx="12" cy="12" r="1" fill="rgba(255,255,255,.45)"/><path d="M3 12C3 7 7 3 12 3s9 4 9 9-4 9-9 9" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button class="extra-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6l8 6 8-6M4 18h16" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="queue-section">
+        <div class="queue-title">A continuación</div>
+        <div id="queueList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORE -->
+  <div id="store" class="screen hidden">
+    <div class="store-nav"><h1>RoyitoStore</h1></div>
+    <div class="back-btn" onclick="goHome()">
+      <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M9 1L1 8.5L9 16" stroke="#007aff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Inicio
+    </div>
+    <div class="store-body">
+      <span class="myst-label">Mystery Box</span>
+      <div class="box-stage" id="boxStage">
+        <div class="b-shadow"></div>
+        <div class="b-body" id="bBody">
+          <div class="b-ribbon-h"></div>
+          <div class="b-ribbon-v"></div>
+          <div class="b-glow" id="bGlow"></div>
+          <div class="b-inner-icon" id="bIcon">🎁</div>
+        </div>
+        <div class="b-lid" id="bLid">
+          <span class="b-bow" style="font-size:20px;">🎀</span>
+        </div>
+      </div>
+      <button class="pedir-btn" id="pedirBtn" onclick="pedirCaja()">Pedir</button>
+      <div class="status-chip" id="statusChip">
+        <div class="status-chip-row"><div class="sdot"></div><span class="s-main">Pedido en camino</span></div>
+        <span class="s-sub">En proceso de entrega</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="homebar" onclick="goHome()"></div>
+</div>
+</div>
+
+<script>
+const songs=[
+  {t:'NUEVAYOL',a:'Nadie Sabe…',d:192},
+  {t:'VOY A LLEVARTE PA PR',a:'Nadie Sabe…',d:170},
+  {t:'BAILE INOLVIDABLE',a:'Nadie Sabe…',d:185},
+  {t:'FINA',a:'Nadie Sabe…',d:165},
+  {t:'MÓNACO',a:'Nadie Sabe…',d:179},
+  {t:'UN VERANO SIN TI',a:'Bad Bunny',d:198},
+  {t:'TITÍ ME PREGUNTÓ',a:'Bad Bunny',d:257},
+];
+let curSong=0,playing=false,elapsed=0,timer=null;
+
+function fmt(s){return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;}
+
+function updateUI(){
+  document.getElementById('songTitle').textContent=songs[curSong].t;
+  document.getElementById('songArtist').textContent=songs[curSong].a;
+  let pct=elapsed/songs[curSong].d*100;
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progThumb').style.left=pct+'%';
+  document.getElementById('elapsed').textContent=fmt(Math.round(elapsed));
+  document.getElementById('remain').textContent=fmt(songs[curSong].d);
+  renderQueue();
+}
+
+function renderQueue(){
+  let h='';
+  for(let i=1;i<songs.length;i++){
+    let s=songs[(curSong+i)%songs.length];
+    h+=`<div class="q-item" onclick="jumpTo(${(curSong+i)%songs.length})"><div class="q-art"><svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#1a0030"/><ellipse cx="14" cy="20" rx="18" ry="14" fill="#ff2d55" opacity=".6"/><text x="21" y="24" text-anchor="middle" fill="#fff" font-size="8" font-family="sans-serif" font-weight="bold">BB</text></svg></div><div class="q-info"><h4>${s.t}</h4><p>${s.a}</p></div><span class="q-dur">${fmt(s.d)}</span></div>`;
+  }
+  document.getElementById('queueList').innerHTML=h;
+}
+
+function startTimer(){
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    if(elapsed<songs[curSong].d){elapsed++;updateUI();}
+    else{nextSong();}
+  },1000);
+}
+
+function togglePlay(){
+  playing=!playing;
+  let ico=document.getElementById('playIco');
+  ico.innerHTML=playing?'<rect x="5" y="4" width="4" height="16" rx="1" fill="#000"/><rect x="15" y="4" width="4" height="16" rx="1" fill="#000"/>':'<path d="M6 4l13 8-13 8V4z" fill="#000"/>';
+  playing?startTimer():clearInterval(timer);
+}
+
+function nextSong(){curSong=(curSong+1)%songs.length;elapsed=0;updateUI();if(playing)startTimer();}
+function prevSong(){elapsed>4?(elapsed=0):(curSong=(curSong-1+songs.length)%songs.length,elapsed=0);updateUI();}
+function jumpTo(i){curSong=i;elapsed=0;updateUI();if(playing)startTimer();}
+
+function seekSong(e){
+  let r=document.getElementById('progTrack').getBoundingClientRect();
+  let pct=(e.clientX-r.left)/r.width;
+  elapsed=Math.round(pct*songs[curSong].d);
+  updateUI();
+}
+function setVol(e){
+  let r=e.currentTarget.getBoundingClientRect();
+  let pct=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  document.getElementById('volFill').style.width=(pct*100)+'%';
+}
+function toggleHeart(btn){
+  let p=btn.querySelector('#heartPath');
+  let on=p.getAttribute('fill')==='none';
+  p.setAttribute('fill',on?'#ff375f':'none');
+  p.setAttribute('stroke',on?'#ff375f':'rgba(255,255,255,.5)');
+}
+function shuffleToggle(btn){
+  let ico=btn.querySelector('#shuffleIco');
+  let on=ico.getAttribute('stroke')==='rgba(255,255,255,.5)';
+  ico.setAttribute('stroke',on?'#007aff':'rgba(255,255,255,.5)');
+}
+function repeatToggle(btn){
+  let icos=[btn.querySelector('#repeatIco'),btn.querySelector('#repeatArrows')];
+  let on=icos[0].getAttribute('stroke')==='rgba(255,255,255,.5)';
+  icos.forEach(i=>i.setAttribute('stroke',on?'#007aff':'rgba(255,255,255,.5)'));
+}
+
+updateUI();
+
+let flashMode=0,flashModes=['none','on','auto'];
+function cycleFlash(){
+  flashMode=(flashMode+1)%3;
+  let btn=document.getElementById('flashBtn');
+  let colors=['rgba(255,255,255,.5)','#ffd60a','rgba(255,255,255,.9)'];
+  btn.style.background=flashMode===1?'rgba(255,214,10,.2)':'rgba(0,0,0,.5)';
+}
+function setMode(el){document.querySelectorAll('.cmode').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function setZoom(el){document.querySelectorAll('.zbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function flipCam(){let v=document.querySelector('#camara .cam-vf svg');v.style.transform=v.style.transform?'':'scaleX(-1)';}
+function snap(){
+  let f=document.getElementById('flashEl');
+  f.style.opacity=1;
+  setTimeout(()=>f.style.opacity=0,120);
+}
+
+let boxOrdered=false;
+function pedirCaja(){
+  if(boxOrdered)return;
+  boxOrdered=true;
+  let btn=document.getElementById('pedirBtn');
+  btn.textContent='Procesando…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    document.getElementById('statusChip').classList.add('show');
+    setTimeout(()=>{
+      document.getElementById('bLid').style.transform='translateX(-50%) translateY(-38px) rotateX(-50deg)';
+      document.getElementById('bLid').style.opacity='.4';
+      document.getElementById('bGlow').style.boxShadow='0 0 30px 10px rgba(90,200,250,.35)';
+      setTimeout(()=>document.getElementById('bIcon').style.opacity='1',500);
+    },1500);
+  },1200);
+}
+
+function openApp(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function goHome(){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById('home').classList.remove('hidden');}
+
+function tick(){
+  let d=new Date(),h=d.getHours().toString().padStart(2,'0'),m=d.getMinutes().toString().padStart(2,'0');
+  let t=h+':'+m;
+  document.getElementById('clk').textContent=t;
+  document.getElementById('bigtime').textContent=t;
+  let days=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  let months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  document.getElementById('homedate').textContent=days[d.getDay()]+', '+d.getDate()+' de '+months[d.getMonth()];
+}
+setInterval(tick,1000);tick();
+</script>
+
