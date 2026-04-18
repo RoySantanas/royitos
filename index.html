@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;RoyitoOS&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100vh;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:-apple-system, sans-serif;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.phone {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:320px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:640px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:40px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* STATUS BAR */</p>
+<p class="p1">.status {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:5px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-size:12px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.icons {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:5px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.signal, .wifi, .battery {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:18px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:relative;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.battery::after {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>content:"";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>right:-3px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:2px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HOME */</p>
+<p class="p1">.home {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:repeat(4,1fr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.app {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.icon {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:55px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:55px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#222;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:auto;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* SCREENS */</p>
+<p class="p1">.screen {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HOME BAR */</p>
+<p class="p1">.bar {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:absolute;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bottom:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>left:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform:translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:120px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:5px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* STORE */</p>
+<p class="p1">.box {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>width:140px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:140px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:#333;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin:40px auto;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:15px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* BUTTON */</p>
+<p class="p1">button {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:white;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:black;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cursor:pointer;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* PHOTOS GRID */</p>
+<p class="p1">.photos-grid {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grid-template-columns:1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>gap:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.photo {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:100px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* CAMERA */</p>
+<p class="p1">.camera-view {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>height:70%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(orange,blue);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>margin-top:20px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* MUSIC */</p>
+<p class="p1">ul {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>list-style:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">li {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:5px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-bottom:1px solid #333;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="phone"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- STATUS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="status"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;5:15&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="icons"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="signal"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="wifi"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="battery"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOME --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="home" class="home"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('photos')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Fotos&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('camera')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Cámara&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('music')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Música&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('settings')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;Config&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app" onclick="openApp('store')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="icon"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;RoyitoStore&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- STORE --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="store" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="text-align:center"&gt;Mystery Box&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="box"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="text-align:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="pedido()"&gt;Ver pedido&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p id="msg"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- MUSIC --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="music" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="text-align:center"&gt;Bad Bunny&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="text-align:center"&gt;DeBÍ TiRAR MáS FOToS&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;NUEVAYOL - 3:12&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;VOY A LLEVARTE - 2:50&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;li&gt;BAILE INOLVIDABLE - 3:05&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- PHOTOS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="photos" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Fotos&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="photos-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(orange,pink)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(purple,blue)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(gold,red)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="photo" style="background:linear-gradient(cyan,navy)"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CAMERA --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="camera" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Cámara&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="camera-view"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- SETTINGS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="settings" class="screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Configuración&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Modo oscuro: Activado&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;WiFi: Conectado&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Bluetooth: Activado&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HOME BAR --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="bar" onclick="goHome()"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">function openApp(app){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("home").style.display="none";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".screen").forEach(e=&gt;e.style.display="none");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById(app).style.display="block";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function goHome(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll(".screen").forEach(e=&gt;e.style.display="none");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("home").style.display="grid";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function pedido(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("msg").innerText="Pedido en proceso...\nEntrega en proceso";</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
